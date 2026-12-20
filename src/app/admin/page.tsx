@@ -10,6 +10,11 @@ export default function AdminDashboard() {
   const cards = [
 
     {
+      title: "Monthly update",
+      description: "Add or edit products and causes",
+      href: "/admin/monthly"
+    },
+    {
       title: "Pages",
       description:
         "Homepage and CMS Pages",
