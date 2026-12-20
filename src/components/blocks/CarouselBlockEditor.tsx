@@ -24,7 +24,6 @@ export default function CarouselBlockEditor({
     subtitle: "",
     source: "projects",
     layout: "strip",
-    seconds: 6,
     featuredOnly: true,
     limit: 8,
     showTitle: true,
@@ -41,7 +40,6 @@ export default function CarouselBlockEditor({
       subtitle: block.subtitle || "",
       source: block.source || "projects",
       layout: block.layout || "strip",
-      seconds: block.seconds || 6,
       featuredOnly:
         block.featuredOnly ?? true,
       limit: block.limit || 8,
@@ -171,18 +169,10 @@ export default function CarouselBlockEditor({
           <option value="fullscreen">Full-screen slideshow (latest products)</option>
         </select>
         {data.layout === "fullscreen" && (
-          <div className="mt-3 flex items-center gap-3 text-sm">
-            <label htmlFor={`sec-${block.id}`}>Seconds per slide</label>
-            <input
-              id={`sec-${block.id}`}
-              type="number"
-              min={3}
-              className="w-24 rounded border p-2"
-              value={data.seconds}
-              onChange={(e) => update("seconds", Number(e.target.value) || 6)}
-            />
-            <span className="text-neutral-400">Uses the newest products by release month; &ldquo;Maximum Items&rdquo; is how many slides.</span>
-          </div>
+          <p className="mt-3 text-sm text-neutral-400">
+            Shows the newest products by release month, one per screen: scrolling the home page moves through them before the
+            page continues. &ldquo;Maximum Items&rdquo; is how many slides.
+          </p>
         )}
       </div>
 

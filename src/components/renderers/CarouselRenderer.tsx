@@ -9,7 +9,8 @@ import { latestProducts } from "@/lib/catalog";
 import { toSlideView } from "@/lib/homeData";
 
 /**
- * Carousel block. layout "fullscreen" (products only) is the home slideshow of the latest releases;
+ * Carousel block. layout "fullscreen" (products only) is the home slideshow of the latest releases,
+ * which visitors move through by scrolling;
  * any other layout is the original horizontal strip of projects, collections or products.
  */
 export default async function CarouselRenderer({ block }: any) {
@@ -19,7 +20,7 @@ export default async function CarouselRenderer({ block }: any) {
   if (block.layout === "fullscreen") {
     const [products, collections] = await Promise.all([getProducts(), getCollections()]);
     const slides = latestProducts(products as any[], limit).map(p => toSlideView(p, collections as any[]));
-    return <FullscreenSlideshow slides={slides} autoPlay={block.autoScroll !== false} seconds={Number(block.seconds) || 6} />;
+    return <FullscreenSlideshow slides={slides} />;
   }
 
   const all: any[] = source === "projects" ? await getProjects() : source === "collections" ? await getCollections() : await getProducts();
