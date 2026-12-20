@@ -1,102 +1,23 @@
-import { driveToImageUrl } from "@/lib/images";
+import Link from "next/link";
+import Media from "@/components/site/Media";
 
-interface Props {
-  block: any;
-}
-
-export default function SplitRenderer({
-  block
-}: Props) {
-
-  const image = (
-
-    <div>
-
-      <img
-        src={driveToImageUrl(
-          block.image
-        )}
-        alt=""
-        className="
-          w-full
-          rounded-2xl
-          object-cover
-        "
-      />
-
-    </div>
-
-  );
-
-  const text = (
-
-    <div
-      className="
-        flex
-        items-center
-      "
-    >
-
-      <div>
-
-        <h2
-          className="
-            text-5xl
-            mb-6
-          "
-        >
-          {block.title}
-        </h2>
-
-        <p
-          className="
-            text-lg
-            leading-relaxed
-            text-neutral-300
-          "
-        >
-          {block.content}
-        </p>
-
-      </div>
-
-    </div>
-
-  );
-
+/** Text beside a picture or video. Optional: eyebrow, video, linkText + linkHref ("More →"). */
+export default function SplitRenderer({ block }: { block: any }) {
   return (
-
-    <section
-      className="
-        py-24
-      "
-    >
-
-      <div
-        className="
-          max-w-7xl
-          mx-auto
-          px-8
-          grid
-          md:grid-cols-2
-          gap-16
-        "
-      >
-
-        {block.imageLeft
-          ? <>
-              {image}
-              {text}
-            </>
-          : <>
-              {text}
-              {image}
-            </>
-        }
-
+    <section className="max-w-[1200px] mx-auto px-6 md:px-12 py-20 md:py-28">
+      <div className={`flex flex-wrap gap-12 md:gap-[72px] items-center ${block.imageLeft === false ? "flex-row-reverse" : ""}`}>
+        <Media image={block.image} video={block.video} alt={block.title || ""} className="flex-[1_1_420px] min-w-0 aspect-square" />
+        <div className="flex-[1_1_420px] min-w-0 flex flex-col gap-6 max-w-[460px]">
+          {block.eyebrow && <span className="eyebrow">{block.eyebrow}</span>}
+          {block.title && <h2 className="display-font font-normal text-[40px] md:text-[48px] leading-[1.1]">{block.title}</h2>}
+          {block.content && <p className="text-[17px] leading-[1.7] text-muted whitespace-pre-line">{block.content}</p>}
+          {block.linkText && block.linkHref && (
+            <Link href={block.linkHref} className="more-link">
+              {block.linkText}
+            </Link>
+          )}
+        </div>
       </div>
-
     </section>
-
   );
 }

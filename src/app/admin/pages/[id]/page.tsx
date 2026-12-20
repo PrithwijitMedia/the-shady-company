@@ -17,6 +17,7 @@ import QuoteBlockEditor from "@/components/blocks/QuoteBlockEditor";
 import CollectionGridBlockEditor from "@/components/blocks/CollectionGridBlockEditor";
 import ProjectGridBlockEditor from "@/components/blocks/ProjectGridBlockEditor";
 import CarouselBlockEditor from "@/components/blocks/CarouselBlockEditor";
+import CauseFeatureBlockEditor from "@/components/blocks/CauseFeatureBlockEditor";
 
 export default function PageEditor() {
 
@@ -227,6 +228,18 @@ export default function PageEditor() {
 
         setShowAddBlock(false);
     }
+    function addCauseFeatureBlock() {
+        setBlocks([
+            ...blocks,
+            {
+                id: crypto.randomUUID(),
+                type: "causeFeature",
+                eyebrow: "This quarter's cause",
+                linkText: "More about this cause →"
+            }
+        ]);
+        setShowAddBlock(false);
+    }
     function addCarouselBlock() {
 
         setBlocks([
@@ -434,6 +447,22 @@ export default function PageEditor() {
                                         }
                                     />
 
+                                );
+                            }
+                            if (block.type === "causeFeature") {
+                                return (
+                                    <CauseFeatureBlockEditor
+                                        key={index}
+                                        block={block}
+                                        onChange={(updated) => {
+                                            const next = [...blocks];
+                                            next[index] = updated;
+                                            setBlocks(next);
+                                        }}
+                                        onDelete={() => deleteBlock(index)}
+                                        onMoveUp={() => moveBlockUp(index)}
+                                        onMoveDown={() => moveBlockDown(index)}
+                                    />
                                 );
                             }
                             if (
@@ -748,6 +777,12 @@ export default function PageEditor() {
                                     onClick={addCarouselBlock}
                                 >
                                     Carousel
+                                </button>
+                                <button
+                                    className="border rounded px-4 py-2 bg-black text-white"
+                                    onClick={addCauseFeatureBlock}
+                                >
+                                    Current Cause
                                 </button>
                             </div>
 

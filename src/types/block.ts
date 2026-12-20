@@ -75,7 +75,30 @@ export interface ProjectGridBlock {
   title: string;
 }
 
+export interface CarouselBlock {
+  id: string;
+  type: "carousel";
+  title?: string;
+  subtitle?: string;
+  source: "projects" | "collections" | "products";
+  layout?: "strip" | "fullscreen";
+  featuredOnly?: boolean;
+  limit?: number;
+  autoScroll?: boolean;
+  seconds?: number;
+  [key: string]: unknown;
+}
+
+export interface CauseFeatureBlock {
+  id: string;
+  type: "causeFeature";
+  eyebrow?: string;
+  linkText?: string;
+}
+
 export type Block =
+  | CarouselBlock
+  | CauseFeatureBlock
   | HeroBlock
   | TextBlock
   | GalleryBlock

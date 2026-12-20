@@ -113,3 +113,12 @@ video {
   outline: none;
   border-color: rgba(255, 255, 255, 0.4);
 }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

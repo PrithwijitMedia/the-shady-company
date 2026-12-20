@@ -8,6 +8,7 @@ import QuoteRenderer from "./QuoteRenderer";
 import CollectionGridRenderer from "./CollectionGridRenderer";
 import CarouselRenderer from "./CarouselRenderer";
 import ProjectGridRenderer from "./ProjectGridRenderer";
+import CauseFeatureRenderer from "./CauseFeatureRenderer";
 
 export default function BlockRenderer({
   block
@@ -59,6 +60,8 @@ export default function BlockRenderer({
         />
       );
 
+    case "causeFeature":
+      return <CauseFeatureRenderer block={block} />;
     default:
       return null;
   }

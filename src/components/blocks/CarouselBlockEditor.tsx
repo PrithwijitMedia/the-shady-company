@@ -23,6 +23,8 @@ export default function CarouselBlockEditor({
     title: "",
     subtitle: "",
     source: "projects",
+    layout: "strip",
+    seconds: 6,
     featuredOnly: true,
     limit: 8,
     showTitle: true,
@@ -38,6 +40,8 @@ export default function CarouselBlockEditor({
       title: block.title || "",
       subtitle: block.subtitle || "",
       source: block.source || "projects",
+      layout: block.layout || "strip",
+      seconds: block.seconds || 6,
       featuredOnly:
         block.featuredOnly ?? true,
       limit: block.limit || 8,
@@ -152,6 +156,34 @@ export default function CarouselBlockEditor({
             Products
           </option>
         </select>
+      </div>
+
+      <div>
+        <label className="block mb-2 font-medium">
+          Layout
+        </label>
+        <select
+          className="w-full rounded border p-3"
+          value={data.layout}
+          onChange={(e) => update("layout", e.target.value)}
+        >
+          <option value="strip">Strip (scrolls sideways)</option>
+          <option value="fullscreen">Full-screen slideshow (latest products)</option>
+        </select>
+        {data.layout === "fullscreen" && (
+          <div className="mt-3 flex items-center gap-3 text-sm">
+            <label htmlFor={`sec-${block.id}`}>Seconds per slide</label>
+            <input
+              id={`sec-${block.id}`}
+              type="number"
+              min={3}
+              className="w-24 rounded border p-2"
+              value={data.seconds}
+              onChange={(e) => update("seconds", Number(e.target.value) || 6)}
+            />
+            <span className="text-neutral-400">Uses the newest products by release month; "Maximum Items" is how many slides.</span>
+          </div>
+        )}
       </div>
 
       <div>
