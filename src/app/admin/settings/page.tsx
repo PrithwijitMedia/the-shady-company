@@ -11,6 +11,7 @@ import {
   useState
 } from "react";
 
+import NavigationEditor from "@/components/admin/NavigationEditor";
 import ProtectedRoute
   from "@/components/ProtectedRoutes";
 
@@ -178,6 +179,7 @@ export default function SettingsPage() {
 
         </div>
 
+      <NavigationEditor />
       </main>
 
     </ProtectedRoute>

@@ -1,98 +1,37 @@
 import type { Metadata } from "next";
-import {
-  Geist,
-  Geist_Mono,
-  Cormorant_Garamond
-} from "next/font/google";
-
+import { Inter, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
-import FloatingLogo from "@/components/site/FloatingLogo";
+import { AuthProvider } from "@/context/AuthContext";
+import { CartProvider } from "@/context/CartContext";
+import SiteChrome from "@/components/site/SiteChrome";
 
-import {
-  AuthProvider
-} from "@/context/AuthContext";
-
-import Navbar
-  from "@/components/site/Navbar";
-
-import Footer
-  from "@/components/site/Footer";
-
-const geistSans = Geist({
-  variable:
-    "--font-geist-sans",
-  subsets:
-    ["latin"]
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"]
 });
 
-const geistMono =
-  Geist_Mono({
-    variable:
-      "--font-geist-mono",
-    subsets:
-      ["latin"]
-  });
-const cormorant =
-  Cormorant_Garamond({
-    subsets: ["latin"],
-    weight: [
-      "300",
-      "400",
-      "500",
-      "600",
-      "700"
-    ],
-    variable:
-      "--font-cormorant"
-  });
-export const metadata:
-  Metadata = {
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant"
+});
 
-  title:
-    "The Shady Company",
-
-  description:
-    "Handcrafted lighting that shapes atmosphere."
-
+export const metadata: Metadata = {
+  title: "The Shady Company",
+  description: "Handcrafted wooden pieces from reclaimed materials, made for causes we care about."
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children:
-  React.ReactNode;
-}) {
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-
-    <html
-      lang="en"
-      className={`
-    ${geistSans.variable}
-    ${geistMono.variable}
-    ${cormorant.variable}
-    h-full
-  `}
-    >
-
+    <html lang="en" className={`${inter.variable} ${cormorant.variable} h-full`}>
       <body className="min-h-full flex flex-col">
         <AuthProvider>
-
-          <Navbar />
-
-          <main className="flex-1 pt-20">
-
-            {children}
-
-          </main>
-
-          <Footer />
-
+          <CartProvider>
+            <SiteChrome>{children}</SiteChrome>
+          </CartProvider>
         </AuthProvider>
-
       </body>
-
     </html>
-
   );
 }

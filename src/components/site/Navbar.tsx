@@ -1,268 +1,145 @@
 "use client";
 
 import Link from "next/link";
-
-import {
-  useEffect,
-  useState,
-} from "react";
-
-import {
-  getNavigationSettings,
-  getSiteSettings,
-} from "@/lib/settings";
-
-import FloatingLogo from "@/components/site/FloatingLogo";
-import {
-  driveToImageUrl
-} from "@/lib/images";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { getNavigationSettings, getSiteSettings } from "@/lib/settings";
+import { driveToImageUrl } from "@/lib/images";
+import { isExternal, NavItem, placementOf } from "@/lib/navigation";
+import { useCart } from "@/context/CartContext";
 
 export default function Navbar() {
-  const [mounted, setMounted] =
-    useState(false);
-
-  const [menuOpen, setMenuOpen] =
-    useState(false);
-
-  const [items, setItems] =
-    useState<any[]>([]);
-
-  const [site, setSite] =
-    useState<any>(null);
+  const pathname = usePathname() || "/";
+  const { count } = useCart();
+  const [items, setItems] = useState<NavItem[]>([]);
+  const [site, setSite] = useState<any>(null);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    async function load() {
-      try {
-        const nav =
-          await getNavigationSettings();
-
-        const siteData =
-          await getSiteSettings();
-
-        setItems(
-          nav?.items || []
-        );
-
+    let alive = true;
+    Promise.all([getNavigationSettings(), getSiteSettings()])
+      .then(([nav, siteData]) => {
+        if (!alive) return;
+        setItems((nav?.items as NavItem[]) || []);
         setSite(siteData);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setMounted(true);
-      }
-    }
-
-    load();
+      })
+      .catch(err => console.error(err));
+    return () => {
+      alive = false;
+    };
   }, []);
 
-  if (!mounted) {
-    return null;
-  }
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const mainItems = items.filter(i => placementOf(i) === "main");
+  const menuItems = items.filter(i => placementOf(i) === "menu");
+  const overHero = pathname === "/" && !scrolled && !open;
+  const isActive = (href: string) => !isExternal(href) && href !== "/" && pathname.startsWith(href);
 
   return (
-    <>
-      <header
-        className="
-        fixed
-        top-0
-        left-0
-        right-0
-        z-50
-        "
-      >
-        <div
-          className="
-          max-w-7xl
-          mx-auto
-          px-4
-          md:px-8
-          pt-4
-          "
-        >
-          <div
-            className="
-            h-16
-            rounded-full
-            border
-            border-white/10
-            bg-black/60
-            backdrop-blur-xl
-            px-6
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
+        overHero ? "bg-transparent text-white border-b border-transparent" : "bg-paper text-ink border-b border-rule"
+      }`}
+    >
+      <div className="h-[88px] px-5 md:px-14 flex items-center gap-6">
+        <Link href="/" className="flex items-center gap-3 shrink-0" aria-label={site?.companyName || "The Shady Company"}>
+          {site?.logoUrl ? (
+            <img src={driveToImageUrl(site.logoUrl)} alt="" className="h-14 w-14 object-cover" />
+          ) : (
+            <span className="display-font text-2xl tracking-[0.16em] uppercase">The Shady Co.</span>
+          )}
+        </Link>
 
-            flex
-            items-center
-            justify-between
-            relative
+        <nav aria-label="Main" className="ml-auto flex items-center gap-5 md:gap-9 text-[12px] md:text-[13px] tracking-[0.2em] uppercase">
+          {mainItems.map(item => (
+            <NavLink
+              key={item.href + item.label}
+              item={item}
+              className={`py-3 border-b ${isActive(item.href) ? "border-current" : "border-transparent"} hover:opacity-70`}
+            />
+          ))}
 
-            h-16
-            md:h-20
+          <div ref={menuRef} className="relative">
+            <button
+              type="button"
+              aria-label="More"
+              aria-expanded={open}
+              aria-haspopup="true"
+              onClick={() => setOpen(o => !o)}
+              className="w-11 h-11 -mr-3 flex items-center justify-center hover:opacity-70"
+            >
+              <svg width="24" height="6" viewBox="0 0 24 6" aria-hidden="true">
+                <circle cx="3" cy="3" r="2.2" fill="currentColor" />
+                <circle cx="12" cy="3" r="2.2" fill="currentColor" />
+                <circle cx="21" cy="3" r="2.2" fill="currentColor" />
+              </svg>
+            </button>
 
-            rounded-full
-
-            border
-            border-white/10
-
-            bg-black/50
-            backdrop-blur-xl
-
-            px-8
-            md:px-10
-
-            flex
-            items-center
-            "
-          >
-            {/* Logo */}
-
-            <FloatingLogo logoUrl={site?.logoUrl}/>
-
-            {/* Desktop Nav */}
-            <div
-            className=" ml-auto flex justify-end">
-              <nav
-                className="
-              hidden
-              md:flex
-              items-center
-              gap-8
-              text-sm
-              "
-              >
-                {items.map(
-                  (
-                    item,
-                    index
-                  ) => (
-                    <Link
-                      key={index}
-                      href={
-                        item.href
-                      }
-                      className="
-                    text-neutral-300
-                    hover:text-white
-                    transition-colors
-                    "
-                    >
-                      {item.label}
-                    </Link>
-                  )
+            {open && (
+              <div className="absolute right-0 top-[60px] w-64 py-2 bg-paper text-ink border border-rule shadow-[0_12px_32px_rgba(30,27,22,0.12)] normal-case tracking-normal text-[15px] flex flex-col">
+                {menuItems.map(item => (
+                  <NavLink
+                    key={item.href + item.label}
+                    item={item}
+                    className="px-6 py-3.5 flex justify-between hover:bg-[#EAE4D8]"
+                    extra={item.href === "/cart" ? String(count) : isExternal(item.href) ? "↗" : undefined}
+                  />
+                ))}
+                {menuItems.length === 0 && (
+                  <Link href="/cart" className="px-6 py-3.5 flex justify-between hover:bg-[#EAE4D8]">
+                    Cart <span className="text-muted">{count}</span>
+                  </Link>
                 )}
-              </nav>
-
-              {/* Mobile Button */}
-
-              <button
-                onClick={() =>
-                  setMenuOpen(
-                    !menuOpen
-                  )
-                }
-                className="
-              md:hidden
-              text-2xl
-              "
-              >
-                {menuOpen
-                  ? "✕"
-                  : "☰"}
-              </button>
-            </div>
-
-
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile Drawer */}
-
-      <div
-        className={`
-        fixed
-        inset-0
-        z-40
-        md:hidden
-
-        transition-all
-        duration-300
-
-        ${menuOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
-          }
-        `}
-      >
-        <div
-          onClick={() =>
-            setMenuOpen(false)
-          }
-          className="
-          absolute
-          inset-0
-          bg-black/70
-          backdrop-blur-sm
-          "
-        />
-
-        <div
-          className={`
-          absolute
-          right-0
-          top-0
-
-          h-full
-          w-[280px]
-
-          bg-black
-          border-l
-          border-white/10
-
-          p-8
-
-          transition-transform
-          duration-300
-
-          ${menuOpen
-              ? "translate-x-0"
-              : "translate-x-full"
-            }
-          `}
-        >
-          <div
-            className="
-            mt-16
-            flex
-            flex-col
-            gap-6
-            "
-          >
-            {items.map(
-              (
-                item,
-                index
-              ) => (
-                <Link
-                  key={index}
-                  href={
-                    item.href
-                  }
-                  onClick={() =>
-                    setMenuOpen(
-                      false
-                    )
-                  }
-                  className="
-                  text-lg
-                  text-neutral-300
-                  hover:text-white
-                  "
-                >
-                  {item.label}
-                </Link>
-              )
+              </div>
             )}
           </div>
-        </div>
+        </nav>
       </div>
+    </header>
+  );
+}
+
+function NavLink({ item, className, extra }: { item: NavItem; className: string; extra?: string }) {
+  const content = (
+    <>
+      {item.label}
+      {extra !== undefined && <span className="text-muted">{extra}</span>}
     </>
+  );
+  if (isExternal(item.href)) {
+    return (
+      <a href={item.href} target="_blank" rel="noopener noreferrer" className={className}>
+        {content}
+      </a>
+    );
+  }
+  return (
+    <Link href={item.href} className={className}>
+      {content}
+    </Link>
   );
 }
