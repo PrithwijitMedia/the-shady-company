@@ -196,10 +196,10 @@ mt-8
     px-8
     py-4
 
-    rounded-full
+    rounded-none
 
-    bg-white
-    text-black
+    bg-ink
+    text-paper
 
     hover:scale-105
 
@@ -219,7 +219,7 @@ mt-8
 
       z-[100]
 
-      bg-black/70
+      bg-ink/60
       backdrop-blur-sm
 
       flex
@@ -235,10 +235,10 @@ mt-8
         w-full
         max-w-xl
 
-        bg-black
+        bg-paper
 
         border
-        border-white/10
+        border-rule
 
         rounded-3xl
 
@@ -250,14 +250,14 @@ mt-8
                             Enquire Now
                         </h2>
 
-                        <p className="text-neutral-500 mb-6">
+                        <p className="text-muted mb-6">
                             {product.name}
                         </p>
 
                         <div className="space-y-4">
 
                             <input
-                                className="w-full border p-3 rounded-xl"
+                                className="w-full border p-3 rounded-none"
                                 placeholder="Name"
                                 value={form.name}
                                 onChange={(e) =>
@@ -270,7 +270,7 @@ mt-8
                             />
 
                             <input
-                                className="w-full border p-3 rounded-xl"
+                                className="w-full border p-3 rounded-none"
                                 placeholder="Email"
                                 value={form.email}
                                 onChange={(e) =>
@@ -283,7 +283,7 @@ mt-8
                             />
 
                             <input
-                                className="w-full border p-3 rounded-xl"
+                                className="w-full border p-3 rounded-none"
                                 placeholder="Phone"
                                 value={form.phone}
                                 onChange={(e) =>
@@ -296,7 +296,7 @@ mt-8
                             />
 
                             <select
-                                className="w-full border p-3 rounded-xl"
+                                className="w-full border p-3 rounded-none"
                                 value={
                                     form.projectType
                                 }
@@ -327,7 +327,7 @@ mt-8
 
                             <textarea
                                 rows={4}
-                                className="w-full border p-3 rounded-xl"
+                                className="w-full border p-3 rounded-none"
                                 placeholder="Message"
                                 value={form.message}
                                 onChange={(e) =>
@@ -350,10 +350,10 @@ mt-8
             px-6
             py-3
 
-            rounded-full
+            rounded-none
 
-            bg-white
-            text-black
+            bg-ink
+            text-paper
             "
                             >
                                 Submit
@@ -369,7 +369,7 @@ mt-8
 
             border
 
-            rounded-full
+            rounded-none
             "
                             >
                                 Cancel

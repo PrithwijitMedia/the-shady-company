@@ -91,7 +91,7 @@ export default async function CollectionPage({
           w-full
           h-[500px]
           object-cover
-          rounded-2xl
+          rounded-none
           mb-12
           "
         />
@@ -110,7 +110,7 @@ export default async function CollectionPage({
       <p
         className="
         text-xl
-        text-neutral-500
+        text-muted
         mb-16
         "
       >
@@ -122,7 +122,7 @@ export default async function CollectionPage({
         <div
           className="
           border
-          rounded-2xl
+          rounded-none
           p-8
           text-center
           "

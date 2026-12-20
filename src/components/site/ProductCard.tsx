@@ -28,7 +28,7 @@ export default function ProductCard({
           w-full
           h-[400px]
           object-cover
-          rounded-2xl
+          rounded-none
           group-hover:scale-105
           transition
           duration-700
@@ -46,7 +46,7 @@ export default function ProductCard({
 
         <p
           className="
-          text-neutral-400
+          text-muted
           "
         >
           ₹{product?.price}

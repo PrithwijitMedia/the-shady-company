@@ -29,7 +29,7 @@ export default function CTARenderer({
           border
           px-8
           py-4
-          rounded-full
+          rounded-none
           inline-block
         "
       >

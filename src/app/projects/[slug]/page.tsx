@@ -112,7 +112,7 @@ export default async function ProjectPage({
               className="
               uppercase
               tracking-widest
-              text-neutral-300
+              text-muted
               "
             >
               {project.location}
@@ -153,7 +153,7 @@ export default async function ProjectPage({
           className="
           text-xl
           leading-relaxed
-          text-neutral-300
+          text-muted
           "
         >
           {project.description}

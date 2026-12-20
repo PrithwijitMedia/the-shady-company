@@ -217,7 +217,7 @@ await fetch(
           <div
             className="
             border
-            rounded-xl
+            rounded-none
             p-4
             mb-8
             "
@@ -332,7 +332,7 @@ await fetch(
           border
           px-8
           py-4
-          rounded-xl
+          rounded-none
           "
         >
 

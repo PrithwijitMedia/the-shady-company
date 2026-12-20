@@ -15,7 +15,7 @@ export default function CollectionCard({
         className="
         group
         overflow-hidden
-        rounded-2xl
+        rounded-none
         "
       >
 

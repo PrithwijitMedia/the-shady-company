@@ -60,7 +60,7 @@ export default function ProjectCard({
 
           <p
             className="
-            text-neutral-500
+            text-muted
             text-sm
             uppercase
             tracking-widest
@@ -85,7 +85,7 @@ export default function ProjectCard({
           <p
             className="
             mt-3
-            text-neutral-400
+            text-muted
             line-clamp-2
             "
           >

@@ -41,7 +41,7 @@ export default function QuoteRenderer({
             <p
               className="
                 mt-8
-                text-neutral-400
+                text-muted
               "
             >
               {block.author}

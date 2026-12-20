@@ -48,7 +48,7 @@ export default function GalleryRenderer({
                 alt=""
                 className="
                   w-full
-                  rounded-xl
+                  rounded-none
                   object-cover
                 "
               />
