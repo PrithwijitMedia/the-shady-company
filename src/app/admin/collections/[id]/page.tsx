@@ -103,7 +103,7 @@ export default function CollectionEditor() {
       <main className="max-w-4xl mx-auto p-8">
 
         <h1 className="text-3xl font-bold mb-8">
-          Collection Editor
+          Cause / Collection Editor
         </h1>
 
         <div className="space-y-4">
@@ -170,7 +170,25 @@ export default function CollectionEditor() {
 
           )}
 
-          <label className="flex gap-3">
+          <div className="border border-white/10 rounded-xl p-4 space-y-3">
+                        <h2 className="font-semibold">Cause details</h2>
+                        <p className="text-sm text-neutral-400">
+                            Set a start month to list this on the Causes page. Products pick their cause with the Collection field.
+                        </p>
+                        <input className="w-full border p-3" value={item.ngoName || ""} placeholder="NGO name" onChange={(e) => setItem({ ...item, ngoName: e.target.value })} />
+                        <input className="w-full border p-3" value={item.ngoUrl || ""} placeholder="NGO website (https://…)" onChange={(e) => setItem({ ...item, ngoUrl: e.target.value })} />
+                        <div className="flex gap-3">
+                            <label className="flex-1 text-sm">Start month
+                                <input type="month" className="w-full border p-3 mt-1" value={item.startMonth || ""} onChange={(e) => setItem({ ...item, startMonth: e.target.value })} />
+                            </label>
+                            <label className="flex-1 text-sm">End month
+                                <input type="month" className="w-full border p-3 mt-1" value={item.endMonth || ""} onChange={(e) => setItem({ ...item, endMonth: e.target.value })} />
+                            </label>
+                        </div>
+                        <input className="w-full border p-3" value={item.video || ""} placeholder="Video — Drive, YouTube or .mp4 URL (optional)" onChange={(e) => setItem({ ...item, video: e.target.value })} />
+                    </div>
+
+                    <label className="flex gap-3">
 
             <input
               type="checkbox"

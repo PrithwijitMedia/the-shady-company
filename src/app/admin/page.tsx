@@ -24,9 +24,9 @@ export default function AdminDashboard() {
     },
 
     {
-      title: "Collections",
+      title: "Causes",
       description:
-        "Manage Collections",
+        "Causes (collections) and their NGOs",
       href: "/admin/collections"
     },
 

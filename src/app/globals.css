@@ -34,9 +34,10 @@ html {
   }
 }
 
+/* clip (not hidden) so sticky elements like the timelines keep working */
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {

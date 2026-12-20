@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   causePeriod,
   currentCause,
+  quarterLabel,
   effectivePrice,
   formatMonth,
   formatMonthShort,
@@ -73,5 +74,13 @@ describe("causes", () => {
     expect(causePeriod({ startMonth: "2026-11", endMonth: "2027-01" })).toBe("Nov 2026 – Jan 2027");
     expect(causePeriod({ startMonth: "2026-10" })).toBe("From Oct 2026");
     expect(causePeriod({})).toBe("");
+  });
+});
+
+describe("quarterLabel", () => {
+  it("names the quarter of a month", () => {
+    expect(quarterLabel("2026-10")).toBe("Q4 2026");
+    expect(quarterLabel("2026-01")).toBe("Q1 2026");
+    expect(quarterLabel("nope")).toBe("");
   });
 });

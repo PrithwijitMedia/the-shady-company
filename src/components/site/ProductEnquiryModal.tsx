@@ -189,25 +189,9 @@ export default function ProductEnquiryModal({
                 onClick={() =>
                     setOpen(true)
                 }
-                className="
-mt-8
-
- 
-    px-8
-    py-4
-
-    rounded-none
-
-    bg-ink
-    text-paper
-
-    hover:scale-105
-
-    transition-all
-    duration-300
-    "
+                className="w-full min-h-[52px] px-6 border border-ink text-[13px] tracking-[0.2em] uppercase hover:bg-ink hover:text-paper transition-colors"
             >
-                Enquire Now
+                Enquire
             </button>
 
             {open && (

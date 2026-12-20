@@ -400,7 +400,25 @@ async function loadCollections() {
   </select>
 
 </div>
-          <input
+          <div className="space-y-2">
+                    <label htmlFor="releaseMonth" className="block">
+                        Release month (sets its place on the Products page and home slideshow)
+                    </label>
+                    <input
+                        id="releaseMonth"
+                        type="month"
+                        className="w-full border p-3"
+                        value={product.releaseMonth || ""}
+                        onChange={(e) =>
+                            setProduct({
+                                ...product,
+                                releaseMonth: e.target.value
+                            })
+                        }
+                    />
+                </div>
+
+                <input
             type="number"
             className="w-full border p-3"
             placeholder="Price"

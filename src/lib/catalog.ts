@@ -117,3 +117,9 @@ export function causePeriod(c: CauseLike): string {
   if (sy === ey) return `${MONTHS[si].slice(0, 3)} – ${MONTHS[ei].slice(0, 3)} ${ey}`;
   return `${formatMonthShort(c.startMonth)} – ${formatMonthShort(c.endMonth)}`;
 }
+
+export function quarterLabel(month?: string): string {
+  if (!isMonth(month)) return "";
+  const [y, i] = parts(month);
+  return `Q${Math.floor(i / 3) + 1} ${y}`;
+}
