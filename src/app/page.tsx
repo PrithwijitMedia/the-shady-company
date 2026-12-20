@@ -7,7 +7,7 @@ export default async function HomePage() {
   const page: any = await getPageById("home");
   if (!page) return null;
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-x-clip">
       {page.blocks?.map((block: any, index: number) => (
         <BlockRenderer key={block.id || index} block={block} />
       ))}
