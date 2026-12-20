@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 import { getFooterSettings, getNavigationSettings, getSiteSettings } from "@/lib/settings";
 import { cleanEmail, isExternal, NavItem, placementOf } from "@/lib/navigation";
 
-export default function Footer() {
-  const [site, setSite] = useState<any>(null);
-  const [footer, setFooter] = useState<any>(null);
-  const [items, setItems] = useState<NavItem[]>([]);
+export default function Footer({ initialSite = null, initialFooter = null, initialItems = [] }: { initialSite?: any; initialFooter?: any; initialItems?: NavItem[] }) {
+  const [site, setSite] = useState<any>(initialSite);
+  const [footer, setFooter] = useState<any>(initialFooter);
+  const [items, setItems] = useState<NavItem[]>(initialItems.filter(i => placementOf(i) !== "hidden" && !isExternal(i.href)));
 
   useEffect(() => {
     let alive = true;

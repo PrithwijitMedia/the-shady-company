@@ -52,7 +52,7 @@ export default function FullscreenSlideshow({ slides, autoPlay = true, seconds =
     <section
       aria-roledescription="carousel"
       aria-label="Latest products"
-      className="relative h-[100svh] min-h-[560px] overflow-hidden bg-[#2B2620] text-white"
+      className="relative -mt-[88px] h-[100svh] min-h-[560px] overflow-hidden bg-[#2B2620] text-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

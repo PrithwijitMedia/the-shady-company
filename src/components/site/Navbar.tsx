@@ -8,11 +8,13 @@ import { driveToImageUrl } from "@/lib/images";
 import { isExternal, NavItem, placementOf } from "@/lib/navigation";
 import { useCart } from "@/context/CartContext";
 
-export default function Navbar() {
+export default function Navbar({ initialItems = [], initialSite = null }: { initialItems?: NavItem[]; initialSite?: any }) {
   const pathname = usePathname() || "/";
   const { count } = useCart();
-  const [items, setItems] = useState<NavItem[]>([]);
-  const [site, setSite] = useState<any>(null);
+  const [items, setItems] = useState<NavItem[]>(initialItems);
+  const [site, setSite] = useState<any>(initialSite);
+  // Decided in the browser: the server can render "/" under another path name.
+  const [onHome, setOnHome] = useState(false);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -30,6 +32,11 @@ export default function Navbar() {
       alive = false;
     };
   }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the real browser path after hydration
+    setOnHome(window.location.pathname === "/");
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -54,7 +61,7 @@ export default function Navbar() {
 
   const mainItems = items.filter(i => placementOf(i) === "main");
   const menuItems = items.filter(i => placementOf(i) === "menu");
-  const overHero = pathname === "/" && !scrolled && !open;
+  const overHero = onHome && !scrolled && !open;
   const isActive = (href: string) => !isExternal(href) && href !== "/" && pathname.startsWith(href);
 
   return (
@@ -66,7 +73,7 @@ export default function Navbar() {
       <div className="h-[88px] px-5 md:px-14 flex items-center gap-6">
         <Link href="/" className="flex items-center gap-3 shrink-0" aria-label={site?.companyName || "The Shady Company"}>
           {site?.logoUrl ? (
-            <img src={driveToImageUrl(site.logoUrl)} alt="" className="h-14 w-14 object-cover" />
+            <img src={driveToImageUrl(site.logoUrl)} alt="" className={`h-14 w-14 object-contain transition-[filter] duration-300 ${overHero ? "" : "invert"}`} />
           ) : (
             <span className="display-font text-2xl tracking-[0.16em] uppercase">The Shady Co.</span>
           )}
