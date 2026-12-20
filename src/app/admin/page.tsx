@@ -45,6 +45,11 @@ export default function AdminDashboard() {
     },
 
     {
+      title: "Tools",
+      description: "Redesign starter content",
+      href: "/admin/tools"
+    },
+    {
       title: "Settings",
       description:
         "Branding and Navigation",

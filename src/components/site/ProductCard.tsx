@@ -20,9 +20,9 @@ export default function ProductCard({
         "
       >
 
-        <img
+        <img alt={product?.name || ""}
           src={driveToImageUrl(
-            product?.images[0]
+            product?.images?.[0]
           )}
           className="
           w-full

@@ -38,8 +38,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
-
   useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent) => {
@@ -100,7 +98,7 @@ export default function Navbar() {
             </button>
 
             {open && (
-              <div className="absolute right-0 top-[60px] w-64 py-2 bg-paper text-ink border border-rule shadow-[0_12px_32px_rgba(30,27,22,0.12)] normal-case tracking-normal text-[15px] flex flex-col">
+              <div onClick={e => (e.target as HTMLElement).closest("a") && setOpen(false)} className="absolute right-0 top-[60px] w-64 py-2 bg-paper text-ink border border-rule shadow-[0_12px_32px_rgba(30,27,22,0.12)] normal-case tracking-normal text-[15px] flex flex-col">
                 {menuItems.map(item => (
                   <NavLink
                     key={item.href + item.label}

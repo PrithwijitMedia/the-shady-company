@@ -19,7 +19,7 @@ export default function CollectionCard({
         "
       >
 
-        <img
+        <img alt={collection.name || ""}
           src={driveToImageUrl(
             collection.coverImage
           )}

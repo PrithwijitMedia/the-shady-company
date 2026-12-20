@@ -21,6 +21,7 @@ export default function CauseFeatureClient({
 
   useEffect(() => {
     const known = (s?: string) => !!s && causes.some(c => c.slug === s);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only value read once after hydration
     if (known(window.__shadySlideCause)) setSlug(window.__shadySlideCause!);
     const onSlide = (e: Event) => {
       const next = (e as CustomEvent<{ causeSlug?: string }>).detail?.causeSlug;

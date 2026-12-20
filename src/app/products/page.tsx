@@ -14,12 +14,14 @@ export default async function ProductsPage() {
   const groups = groupProductsByMonth((products as any[]).filter(p => p.active !== false));
   const causeName = (slug?: string) => (collections as any[]).find(c => c.slug === slug && c.startMonth)?.name;
 
-  let lastYear = "";
-  const entries: TimelineEntry[] = groups.map(g => {
+  const entries: TimelineEntry[] = groups.map((g, i) => {
     const year = g.month ? g.month.slice(0, 4) : "";
-    const heading = year && year !== lastYear ? year : undefined;
-    if (year) lastYear = year;
-    return { id: g.month ? `m-${g.month}` : "m-earlier", label: g.month ? monthName(g.month) : "Earlier", heading };
+    const prevYear = i > 0 ? groups[i - 1].month?.slice(0, 4) || "" : "";
+    return {
+      id: g.month ? `m-${g.month}` : "m-earlier",
+      label: g.month ? monthName(g.month) : "Earlier",
+      heading: year && year !== prevYear ? year : undefined
+    };
   });
 
   return (

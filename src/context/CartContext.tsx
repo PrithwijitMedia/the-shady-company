@@ -38,6 +38,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only value read once after hydration
     setItems(readStored());
     setReady(true);
     const onStorage = (e: StorageEvent) => {

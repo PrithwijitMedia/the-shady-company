@@ -38,7 +38,7 @@ export default function NavigationEditor() {
     <section className="mt-16 space-y-4">
       <h2 className="text-2xl font-bold">Navigation</h2>
       <p className="text-neutral-400 text-sm">
-        "Header" links sit next to the logo. "⋯ menu" links open from the three dots. Hidden links stay saved but are not shown.
+        &ldquo;Header&rdquo; links sit next to the logo. &ldquo;⋯ menu&rdquo; links open from the three dots. Hidden links stay saved but are not shown.
       </p>
 
       {items.map((item, index) => (

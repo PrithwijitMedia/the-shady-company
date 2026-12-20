@@ -65,7 +65,7 @@ export default function CartPage() {
               <span>Subtotal</span>
               <span>{rupees(subtotal)}</span>
             </div>
-            <p className="text-[14px] text-muted leading-relaxed">Online payment is coming soon. Until then, send us an enquiry and we'll get back to you.</p>
+            <p className="text-[14px] text-muted leading-relaxed">Online payment is coming soon. Until then, send us an enquiry and we&apos;ll get back to you.</p>
             <button type="button" disabled className="min-h-13 py-4 bg-ink/40 text-paper text-[13px] tracking-[0.2em] uppercase cursor-not-allowed">
               Checkout — coming soon
             </button>

@@ -8,6 +8,8 @@ import { db } from "@/lib/firebase";
 import ProjectCard from "@/components/site/ProjectCard";
 import LuxuryTitle from "@/components/luxury/LuxuryTitle";
 
+export const revalidate = 60;
+
 export default async function ProjectsPage() {
 
   const snapshot =

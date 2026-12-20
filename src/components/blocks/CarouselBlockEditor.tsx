@@ -181,7 +181,7 @@ export default function CarouselBlockEditor({
               value={data.seconds}
               onChange={(e) => update("seconds", Number(e.target.value) || 6)}
             />
-            <span className="text-neutral-400">Uses the newest products by release month; "Maximum Items" is how many slides.</span>
+            <span className="text-neutral-400">Uses the newest products by release month; &ldquo;Maximum Items&rdquo; is how many slides.</span>
           </div>
         )}
       </div>
