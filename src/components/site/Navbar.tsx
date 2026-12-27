@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SocialIcons from "./SocialIcons";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { getNavigationSettings, getSiteSettings } from "@/lib/settings";
@@ -60,7 +61,8 @@ export default function Navbar({ initialItems = [], initialSite = null }: { init
   }, [open]);
 
   const mainItems = items.filter(i => placementOf(i) === "main");
-  const menuItems = items.filter(i => placementOf(i) === "menu");
+  // The menu lists pages; Instagram and WhatsApp show as icons beneath them, and the cart has its own icon.
+  const menuItems = items.filter(i => placementOf(i) === "menu" && !isExternal(i.href) && i.href !== "/cart");
   const overHero = onHome && !scrolled && !open;
   const isActive = (href: string) => !isExternal(href) && href !== "/" && pathname.startsWith(href);
 
@@ -129,18 +131,9 @@ export default function Navbar({ initialItems = [], initialSite = null }: { init
             {open && (
               <div onClick={e => (e.target as HTMLElement).closest("a") && setOpen(false)} className="absolute right-0 top-[60px] w-64 py-2 wall-glass text-ink border border-rule shadow-[0_12px_32px_rgba(30,27,22,0.12)] normal-case tracking-normal text-[15px] flex flex-col">
                 {menuItems.map(item => (
-                  <NavLink
-                    key={item.href + item.label}
-                    item={item}
-                    className="px-6 py-3.5 flex justify-between hover:bg-white/25"
-                    extra={item.href === "/cart" ? String(count) : isExternal(item.href) ? "↗" : undefined}
-                  />
+                  <NavLink key={item.href + item.label} item={item} className="px-6 py-3.5 hover:bg-white/25" />
                 ))}
-                {menuItems.length === 0 && (
-                  <Link href="/cart" className="px-6 py-3.5 flex justify-between hover:bg-white/25">
-                    Cart <span className="text-muted">{count}</span>
-                  </Link>
-                )}
+                <SocialIcons instagram={site?.instagram} whatsapp={site?.whatsapp} className="px-4 pt-2 pb-1 mt-1 border-t border-rule" />
               </div>
             )}
           </div>

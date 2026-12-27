@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { collection, doc, getDoc, getDocs, setDoc } from "firebase/firestore";
 import { useCallback, useEffect, useState } from "react";
 import ProtectedRoute from "@/components/ProtectedRoutes";
@@ -20,7 +21,7 @@ import {
   validateProduct
 } from "@/lib/contentForms";
 
-type Tab = "products" | "causes";
+type Tab = "products" | "sidequests" | "causes";
 type Editing<T> = { id: string | null; form: T } | null; // id null = new
 
 const input = "w-full border border-white/20 rounded p-2.5 bg-transparent";
@@ -119,7 +120,7 @@ export default function MonthlyUpdatePage() {
         </div>
 
         <div role="tablist" className="flex gap-2">
-          {(["products", "causes"] as Tab[]).map(t => (
+          {(["products", "sidequests", "causes"] as Tab[]).map(t => (
             <button
               key={t}
               role="tab"
@@ -127,10 +128,11 @@ export default function MonthlyUpdatePage() {
               onClick={() => {
                 setTab(t);
                 setMessage("");
+                setProduct(null);
               }}
               className={`px-5 py-2 rounded border ${tab === t ? "bg-white text-black" : "border-white/20"}`}
             >
-              {t === "products" ? "Products" : "Causes"}
+              {t === "products" ? "Products" : t === "sidequests" ? "Side quests" : "Causes"}
             </button>
           ))}
         </div>
@@ -144,15 +146,23 @@ export default function MonthlyUpdatePage() {
         <div className="grid lg:grid-cols-[320px_1fr] gap-6 items-start">
           {/* List */}
           <aside className="border border-white/10 rounded-2xl p-4 space-y-2">
-            {tab === "products" ? (
+            {tab === "products" || tab === "sidequests" ? (
               <>
-                <button className="w-full border rounded p-2.5 bg-white text-black font-medium" onClick={() => { setMessage(""); setProduct({ id: null, form: emptyProductForm(products, partner) }); }}>
-                  + New month&apos;s product
-                </button>
-                <button className="w-full border border-white/30 rounded p-2.5" onClick={() => { setMessage(""); setProduct({ id: null, form: { ...emptyProductForm(products, partner), releaseMonth: "", collection: "", featured: false, sideQuest: true } }); }}>
-                  + New side quest item
-                </button>
-                {sortProducts(products).map(p => (
+                {tab === "products" ? (
+                  <button className="w-full border rounded p-2.5 bg-white text-black font-medium" onClick={() => { setMessage(""); setProduct({ id: null, form: emptyProductForm(products, partner) }); }}>
+                    + New month&apos;s product
+                  </button>
+                ) : (
+                  <>
+                    <button className="w-full border rounded p-2.5 bg-white text-black font-medium" onClick={() => { setMessage(""); setProduct({ id: null, form: { ...emptyProductForm(products, partner), releaseMonth: "", collection: "", featured: false, sideQuest: true } }); }}>
+                      + New side quest item
+                    </button>
+                    <Link href="/admin/projects" className="block w-full text-center border border-white/30 rounded p-2.5">
+                      Edit projects (shown on Side quests) →
+                    </Link>
+                  </>
+                )}
+                {sortProducts(products.filter(p => (tab === "sidequests") === (p.sideQuest === true))).map(p => (
                   <button
                     key={p.id}
                     onClick={() => { setMessage(""); setProduct({ id: p.id, form: productFormFromDoc(p) }); }}
@@ -192,9 +202,10 @@ export default function MonthlyUpdatePage() {
           {/* Form */}
           <section className="border border-white/10 rounded-2xl p-5 md:p-6">
             {tab === "products" && !product && <p className="text-neutral-400">Pick a product on the left, or add this month&apos;s.</p>}
+            {tab === "sidequests" && !product && <p className="text-neutral-400">Pick a side quest item on the left, or add a new one. Projects are edited on the Projects page.</p>}
             {tab === "causes" && !cause && <p className="text-neutral-400">Pick a cause on the left, or add a new one.</p>}
 
-            {tab === "products" && product && (
+            {(tab === "products" || tab === "sidequests") && product && (
               <div className="space-y-4">
                 <h2 className="text-xl font-semibold">{product.id ? `Edit ${product.form.name || "product"}` : "New product"}</h2>
                 <div className="grid md:grid-cols-2 gap-4">

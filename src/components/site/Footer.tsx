@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SocialIcons from "./SocialIcons";
 import { useEffect, useState } from "react";
 import { getFooterSettings, getNavigationSettings, getSiteSettings } from "@/lib/settings";
 import { driveToImageUrl } from "@/lib/images";
@@ -9,7 +10,7 @@ import { cleanEmail, isExternal, NavItem, placementOf } from "@/lib/navigation";
 export default function Footer({ initialSite = null, initialFooter = null, initialItems = [] }: { initialSite?: any; initialFooter?: any; initialItems?: NavItem[] }) {
   const [site, setSite] = useState<any>(initialSite);
   const [footer, setFooter] = useState<any>(initialFooter);
-  const [items, setItems] = useState<NavItem[]>(initialItems.filter(i => placementOf(i) !== "hidden" && !isExternal(i.href)));
+  const [items, setItems] = useState<NavItem[]>(initialItems.filter(i => placementOf(i) !== "hidden" && !isExternal(i.href) && i.href !== "/cart"));
 
   useEffect(() => {
     let alive = true;
@@ -18,7 +19,7 @@ export default function Footer({ initialSite = null, initialFooter = null, initi
         if (!alive) return;
         setSite(s);
         setFooter(f);
-        setItems(((n?.items as NavItem[]) || []).filter(i => placementOf(i) !== "hidden" && !isExternal(i.href)));
+        setItems(((n?.items as NavItem[]) || []).filter(i => placementOf(i) !== "hidden" && !isExternal(i.href) && i.href !== "/cart"));
       })
       .catch(err => console.error(err));
     return () => {
@@ -27,11 +28,6 @@ export default function Footer({ initialSite = null, initialFooter = null, initi
   }, []);
 
   const email = cleanEmail(site?.email);
-  const social = [
-    site?.instagram && { label: "Instagram", href: site.instagram },
-    site?.whatsapp && { label: "WhatsApp", href: site.whatsapp },
-    email && { label: email, href: `mailto:${email}` }
-  ].filter(Boolean) as { label: string; href: string }[];
 
   return (
     <footer className="bg-ink text-[#E9E3D7] px-6 md:px-14 pt-18 pb-10">
@@ -59,12 +55,13 @@ export default function Footer({ initialSite = null, initialFooter = null, initi
               </Link>
             ))}
           </div>
-          <div className="flex flex-col">
-            {social.map(s => (
-              <a key={s.href} href={s.href} target={s.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer" className="hover:text-white">
-                {s.label}
+          <div className="flex flex-col items-start">
+            <SocialIcons instagram={site?.instagram} whatsapp={site?.whatsapp} className="-ml-3 -mt-1.5 text-[#E9E3D7]" />
+            {email && (
+              <a href={`mailto:${email}`} className="hover:text-white">
+                {email}
               </a>
-            ))}
+            )}
           </div>
         </nav>
       </div>
