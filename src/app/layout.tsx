@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Cormorant_Garamond } from "next/font/google";
+import { Inter, Jost } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { CartProvider } from "@/context/CartContext";
@@ -11,11 +11,11 @@ const inter = Inter({
   subsets: ["latin"]
 });
 
-const cormorant = Cormorant_Garamond({
+// Headings: Jost, a light geometric sans
+const display = Jost({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant"
+  weight: ["300", "400", "500"],
+  variable: "--font-display-sans"
 });
 
 export const metadata: Metadata = {
@@ -38,7 +38,7 @@ async function loadChrome() {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const chrome = await loadChrome();
   return (
-    <html lang="en" className={`${inter.variable} ${cormorant.variable} h-full`}>
+    <html lang="en" className={`${inter.variable} ${display.variable} h-full`}>
       <body className="min-h-full flex flex-col">
         <AuthProvider>
           <CartProvider>
