@@ -1,30 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { driveToImageUrl } from "@/lib/images";
 import type { SlideView } from "@/lib/homeData";
 
 export const SLIDE_EVENT = "shady:slide";
 const AUTOPLAY_MS = 6000;
-const PORTRAIT_PHONE = "(max-width: 767px) and (orientation: portrait)";
 
 declare global {
   interface Window {
     __shadySlideCause?: string;
   }
-}
-
-function usePortraitPhone(): boolean {
-  return useSyncExternalStore(
-    onChange => {
-      const mq = window.matchMedia(PORTRAIT_PHONE);
-      mq.addEventListener("change", onChange);
-      return () => mq.removeEventListener("change", onChange);
-    },
-    () => window.matchMedia(PORTRAIT_PHONE).matches,
-    () => false
-  );
 }
 
 function announceCause(slide: SlideView | undefined) {
@@ -33,7 +20,7 @@ function announceCause(slide: SlideView | undefined) {
   window.dispatchEvent(new CustomEvent(SLIDE_EVENT, { detail: { causeSlug: cause } }));
 }
 
-function Caption({ slide, large }: { slide: SlideView; large?: boolean }) {
+function Caption({ slide }: { slide: SlideView }) {
   return (
     <>
       {(slide.month || slide.causeName) && (
@@ -41,7 +28,7 @@ function Caption({ slide, large }: { slide: SlideView; large?: boolean }) {
           {[slide.month, slide.causeName && `for ${slide.causeName}`].filter(Boolean).join(" · ")}
         </span>
       )}
-      <span className={`display-font leading-none ${large ? "text-[40px] md:text-[56px]" : "text-[28px]"}`}>{slide.name}</span>
+      <span className="display-font leading-none text-[40px] md:text-[56px]">{slide.name}</span>
       <span className="text-[12px] md:text-[13px] tracking-[0.2em] uppercase">View product →</span>
     </>
   );
@@ -49,73 +36,29 @@ function Caption({ slide, large }: { slide: SlideView; large?: boolean }) {
 
 /**
  * The latest products at the top of the home page.
- * Wide screens: a full-screen slideshow with arrows, dots, swipe and a gentle autoplay.
- * Phones held upright: the photos shrink to landscape cards stacked one above the other.
- * Either way it tells the page which cause the product in view belongs to.
+ * A full-screen slideshow on every screen size, with arrows, dots, swipe and a gentle autoplay.
+ * Tells the page which cause the shown product belongs to.
  */
 export default function FullscreenSlideshow({ slides }: { slides: SlideView[] }) {
-  const portrait = usePortraitPhone();
   const count = slides.length;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchX = useRef<number | null>(null);
-  const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
-  // Slideshow: the shown slide decides the cause.
+  // The shown slide decides the cause.
   useEffect(() => {
-    if (!portrait) announceCause(slides[index]);
-  }, [index, slides, portrait]);
+    announceCause(slides[index]);
+  }, [index, slides]);
 
-  // Slideshow: move on by itself unless the visitor is using it or prefers no motion.
+  // Move on by itself unless the visitor is using it or prefers no motion.
   useEffect(() => {
-    if (portrait || paused || count < 2) return;
+    if (paused || count < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = window.setTimeout(() => setIndex(i => (i + 1) % count), AUTOPLAY_MS);
     return () => window.clearTimeout(t);
-  }, [index, paused, portrait, count]);
-
-  // Stacked cards: the card nearest the middle of the screen decides the cause.
-  useEffect(() => {
-    if (!portrait) return;
-    announceCause(slides[0]);
-    const io = new IntersectionObserver(
-      entries => {
-        const hit = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (hit) announceCause(slides[Number((hit.target as HTMLElement).dataset.index)]);
-      },
-      { rootMargin: "-40% 0px -40% 0px", threshold: [0, 0.5, 1] }
-    );
-    cardRefs.current.forEach(el => el && io.observe(el));
-    return () => io.disconnect();
-  }, [portrait, slides]);
+  }, [index, paused, count]);
 
   if (count === 0) return null;
-
-  if (portrait) {
-    return (
-      <section aria-label="Latest products" className="-mt-[88px] pt-[88px] bg-[#2B2620]">
-        <div className="flex flex-col gap-[3px]">
-          {slides.map((s, i) => (
-            <Link
-              key={s.slug}
-              href={`/products/${s.slug}`}
-              data-index={i}
-              ref={el => {
-                cardRefs.current[i] = el;
-              }}
-              className="relative block aspect-[3/2] overflow-hidden text-white"
-            >
-              {s.image && <img src={driveToImageUrl(s.image)} alt="" className="absolute inset-0 w-full h-full object-cover" />}
-              <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/70 to-transparent" />
-              <div className="absolute left-5 right-5 bottom-5 flex flex-col gap-1.5">
-                <Caption slide={s} />
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-    );
-  }
 
   const slide = slides[index];
   const go = (n: number) => setIndex(((n % count) + count) % count);
@@ -169,7 +112,7 @@ export default function FullscreenSlideshow({ slides }: { slides: SlideView[] })
       </div>
 
       <Link href={`/products/${slide.slug}`} className="absolute right-5 md:right-14 bottom-28 md:bottom-14 max-w-[70%] text-right flex flex-col gap-2 hover:opacity-90">
-        <Caption slide={slide} large />
+        <Caption slide={slide} />
       </Link>
     </section>
   );
