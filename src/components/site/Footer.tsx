@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getFooterSettings, getNavigationSettings, getSiteSettings } from "@/lib/settings";
+import { driveToImageUrl } from "@/lib/images";
 import { cleanEmail, isExternal, NavItem, placementOf } from "@/lib/navigation";
 
 export default function Footer({ initialSite = null, initialFooter = null, initialItems = [] }: { initialSite?: any; initialFooter?: any; initialItems?: NavItem[] }) {
@@ -36,7 +37,17 @@ export default function Footer({ initialSite = null, initialFooter = null, initi
     <footer className="bg-ink text-[#E9E3D7] px-6 md:px-14 pt-18 pb-10">
       <div className="max-w-[1200px] mx-auto flex flex-wrap gap-12 justify-between">
         <div className="flex flex-col gap-3 max-w-sm">
-          <span className="display-font text-[28px] tracking-[0.16em] uppercase">{site?.companyName || "The Shady Company"}</span>
+          {site?.logoUrl ? (
+            // white lettering; the filter is defined once in the header (Navbar's LogoFilters)
+            <img
+              src={driveToImageUrl(site.logoUrl)}
+              alt={site?.companyName || "The Shady Company"}
+              className="h-16 md:h-20 w-auto self-start object-contain -ml-0.5"
+              style={{ filter: "url(#logo-light)" }}
+            />
+          ) : (
+            <span className="display-font text-[28px] tracking-[0.16em] uppercase">{site?.companyName || "The Shady Company"}</span>
+          )}
           {site?.tagline && <span className="text-[15px] leading-relaxed text-[#B9AE9C]">{site.tagline}</span>}
         </div>
 
