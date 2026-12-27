@@ -44,9 +44,10 @@ body {
 /* The wall: brighter at the top as if lit by a window, on a tiled plaster texture */
 body {
   background:
-    linear-gradient(165deg, rgba(255, 253, 235, 0.22) 0%, rgba(255, 253, 235, 0) 45%, rgba(20, 26, 18, 0.07) 100%),
+    linear-gradient(165deg, rgba(255, 253, 235, 0.22) 0%, rgba(255, 253, 235, 0) 70%) no-repeat,
     var(--paper) url("/textures/wall.webp") repeat;
-  background-size: auto, 1024px 1024px;
+  /* the light is drawn once over the top of the page; sized in px because the root is only a screen tall */
+  background-size: 100% 1600px, 1024px 1024px;
   color: var(--ink);
   font-family: var(--font-inter), system-ui, sans-serif;
 }

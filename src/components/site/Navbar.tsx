@@ -70,16 +70,16 @@ export default function Navbar({ initialItems = [], initialSite = null }: { init
         overHero ? "bg-transparent text-white border-b border-transparent" : "wall-glass text-ink border-b border-rule"
       }`}
     >
-      <div className="h-[88px] px-5 md:px-14 flex items-center gap-6">
+      <div className="h-[88px] px-5 md:px-14 flex items-center gap-3 md:gap-6">
         <Link href="/" className="flex items-center gap-3 shrink-0" aria-label={site?.companyName || "The Shady Company"}>
           {site?.logoUrl ? (
-            <img src={driveToImageUrl(site.logoUrl)} alt="" className={`h-14 w-14 object-contain transition-[filter] duration-300 ${overHero ? "" : "invert"}`} />
+            <img src={driveToImageUrl(site.logoUrl)} alt="" className={`h-11 w-11 md:h-14 md:w-14 object-contain transition-[filter] duration-300 ${overHero ? "" : "invert"}`} />
           ) : (
             <span className="display-font text-2xl tracking-[0.16em] uppercase">The Shady Co.</span>
           )}
         </Link>
 
-        <nav aria-label="Main" className="ml-auto flex items-center gap-5 md:gap-9 text-[12px] md:text-[13px] tracking-[0.2em] uppercase">
+        <nav aria-label="Main" className="ml-auto flex items-center gap-3 sm:gap-5 md:gap-9 text-[11px] sm:text-[12px] md:text-[13px] tracking-[0.14em] sm:tracking-[0.2em] uppercase">
           {mainItems.map(item => (
             <NavLink
               key={item.href + item.label}
