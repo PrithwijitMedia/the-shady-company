@@ -33,7 +33,7 @@ export default function Footer({ initialSite = null, initialFooter = null, initi
   ].filter(Boolean) as { label: string; href: string }[];
 
   return (
-    <footer className="mt-40 bg-ink text-[#E9E3D7] px-6 md:px-14 pt-18 pb-10">
+    <footer className="bg-ink text-[#E9E3D7] px-6 md:px-14 pt-18 pb-10">
       <div className="max-w-[1200px] mx-auto flex flex-wrap gap-12 justify-between">
         <div className="flex flex-col gap-3 max-w-sm">
           <span className="display-font text-[28px] tracking-[0.16em] uppercase">{site?.companyName || "The Shady Company"}</span>

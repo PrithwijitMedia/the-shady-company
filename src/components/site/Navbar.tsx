@@ -67,7 +67,7 @@ export default function Navbar({ initialItems = [], initialSite = null }: { init
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
-        overHero ? "bg-transparent text-white border-b border-transparent" : "bg-paper text-ink border-b border-rule"
+        overHero ? "bg-transparent text-white border-b border-transparent" : "wall-glass text-ink border-b border-rule"
       }`}
     >
       <div className="h-[88px] px-5 md:px-14 flex items-center gap-6">
@@ -121,17 +121,17 @@ export default function Navbar({ initialItems = [], initialSite = null }: { init
             </button>
 
             {open && (
-              <div onClick={e => (e.target as HTMLElement).closest("a") && setOpen(false)} className="absolute right-0 top-[60px] w-64 py-2 bg-paper text-ink border border-rule shadow-[0_12px_32px_rgba(30,27,22,0.12)] normal-case tracking-normal text-[15px] flex flex-col">
+              <div onClick={e => (e.target as HTMLElement).closest("a") && setOpen(false)} className="absolute right-0 top-[60px] w-64 py-2 wall-glass text-ink border border-rule shadow-[0_12px_32px_rgba(30,27,22,0.12)] normal-case tracking-normal text-[15px] flex flex-col">
                 {menuItems.map(item => (
                   <NavLink
                     key={item.href + item.label}
                     item={item}
-                    className="px-6 py-3.5 flex justify-between hover:bg-[#EAE4D8]"
+                    className="px-6 py-3.5 flex justify-between hover:bg-white/25"
                     extra={item.href === "/cart" ? String(count) : isExternal(item.href) ? "↗" : undefined}
                   />
                 ))}
                 {menuItems.length === 0 && (
-                  <Link href="/cart" className="px-6 py-3.5 flex justify-between hover:bg-[#EAE4D8]">
+                  <Link href="/cart" className="px-6 py-3.5 flex justify-between hover:bg-white/25">
                     Cart <span className="text-muted">{count}</span>
                   </Link>
                 )}
