@@ -49,7 +49,7 @@ describe("new forms", () => {
 
 describe("product form <-> document", () => {
   it("round-trips specs and images as lines", () => {
-    const doc = { name: "Lamp", slug: "lamp", releaseMonth: "2026-12", collection: "q4", price: 100, salePrice: 0, description: "d", specifications: ["Wood: Teak", "Bulb: E27"], images: ["a", "b"], active: true, featured: false };
+    const doc = { name: "Lamp", slug: "lamp", releaseMonth: "2026-12", collection: "q4", price: 100, salePrice: 0, description: "d", specifications: ["Wood: Teak", "Bulb: E27"], images: ["a", "b"], active: true, featured: false, sideQuest: false };
     const form = productFormFromDoc(doc);
     expect(form.specsText).toBe("Wood: Teak\nBulb: E27");
     expect(form.images).toEqual(["a", "b"]);
@@ -79,5 +79,14 @@ describe("validation", () => {
     expect(validateCause({ ...emptyCauseForm([]), name: "C", slug: "c", startMonth: "2026-05", endMonth: "2026-03" })).toEqual([
       "The end month must be on or after the start month."
     ]);
+  });
+});
+
+describe("side quest products", () => {
+  it("don't need a release month and keep their flag", () => {
+    const f = { ...emptyProductForm([], []), name: "Knife", slug: "knife", releaseMonth: "", sideQuest: true };
+    expect(validateProduct(f)).toEqual([]);
+    expect(productDocFromForm(f).sideQuest).toBe(true);
+    expect(productFormFromDoc({ name: "K", sideQuest: true }).sideQuest).toBe(true);
   });
 });

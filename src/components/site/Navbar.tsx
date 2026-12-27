@@ -88,6 +88,22 @@ export default function Navbar({ initialItems = [], initialSite = null }: { init
             />
           ))}
 
+          <Link
+            href="/cart"
+            aria-label={count ? `Cart, ${count} ${count === 1 ? "item" : "items"}` : "Cart"}
+            className="relative w-11 h-11 -mx-1 flex items-center justify-center hover:opacity-70"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Z" />
+              <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+            </svg>
+            {count > 0 && (
+              <span aria-hidden="true" className={`absolute top-1 right-0 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] leading-[18px] text-center tracking-normal ${overHero ? "bg-white text-ink" : "bg-ink text-paper"}`}>
+                {count}
+              </span>
+            )}
+          </Link>
+
           <div ref={menuRef} className="relative">
             <button
               type="button"

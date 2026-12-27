@@ -8,6 +8,7 @@ export interface ProductLike {
   releaseMonth?: string;
   collection?: string;
   active?: boolean;
+  sideQuest?: boolean;
   price?: number;
   salePrice?: number;
   [key: string]: any;
@@ -67,8 +68,17 @@ export function sortProducts<T extends ProductLike>(products: T[]): T[] {
   });
 }
 
+/** Shown on the site: active, and part of the monthly releases (not a side quest). */
 export function visibleProducts<T extends ProductLike>(products: T[]): T[] {
-  return sortProducts(products.filter(p => p.active !== false));
+  return sortProducts(products.filter(p => p.active !== false && p.sideQuest !== true));
+}
+
+/** The Products page: monthly releases only, newest first. */
+export const catalogueProducts = visibleProducts;
+
+/** Side quest items (made on the side, not tied to a cause), newest first. */
+export function sideQuestProducts<T extends ProductLike>(products: T[]): T[] {
+  return sortProducts(products.filter(p => p.active !== false && p.sideQuest === true));
 }
 
 export function latestProducts<T extends ProductLike>(products: T[], n: number): T[] {

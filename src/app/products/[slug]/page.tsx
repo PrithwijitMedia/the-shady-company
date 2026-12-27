@@ -30,8 +30,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <div className="max-w-[1280px] mx-auto px-6 md:px-12 pt-12 flex flex-col gap-24 md:gap-28">
       <div className="flex flex-col gap-8">
         <nav aria-label="Breadcrumb" className="text-[13px] tracking-[0.12em] text-muted">
-          <Link href="/products" className="underline hover:text-ink">Products</Link>
-          {month && <> / {month}</>}
+          {product.sideQuest ? (
+            <Link href="/side-quests" className="underline hover:text-ink">Side quests</Link>
+          ) : (
+            <>
+              <Link href="/products" className="underline hover:text-ink">Products</Link>
+              {month && <> / {month}</>}
+            </>
+          )}
         </nav>
 
         <div className="flex flex-wrap gap-12 md:gap-20 items-start">
@@ -40,7 +46,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
 
           <div className="flex-[2_1_340px] min-w-0 flex flex-col gap-6 lg:sticky lg:top-[136px]">
-            {month && <span className="eyebrow">{month}</span>}
+            {product.sideQuest ? <span className="eyebrow">Side quest</span> : month && <span className="eyebrow">{month}</span>}
             <h1 className="text-5xl md:text-[64px] leading-[1.02]">{product.name}</h1>
             {cause && (
               <Link href={`/causes#${cause.slug}`} className="text-[15px] underline hover:text-accent">

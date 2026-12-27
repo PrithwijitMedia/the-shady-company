@@ -13,6 +13,7 @@ export interface ProductForm {
   images: string[];
   active: boolean;
   featured: boolean;
+  sideQuest: boolean;
 }
 
 export interface CauseForm {
@@ -71,7 +72,8 @@ export function emptyProductForm(products: any[], causes: any[]): ProductForm {
     specsText: "",
     images: [""],
     active: true,
-    featured: true
+    featured: true,
+    sideQuest: false
   };
 }
 
@@ -93,7 +95,8 @@ export function productFormFromDoc(d: any): ProductForm {
     specsText: (d.specifications || []).join("\n"),
     images: (d.images || []).length ? [...d.images] : [""],
     active: d.active !== false,
-    featured: d.featured === true
+    featured: d.featured === true,
+    sideQuest: d.sideQuest === true
   };
 }
 
@@ -111,7 +114,8 @@ export function productDocFromForm(f: ProductForm) {
     specifications: f.specsText.split("\n").map(s => s.trim()).filter(Boolean),
     images: f.images.map(s => s.trim()).filter(Boolean),
     active: f.active,
-    featured: f.featured
+    featured: f.featured,
+    sideQuest: f.sideQuest
   };
 }
 
@@ -156,7 +160,7 @@ export function validateProduct(f: ProductForm): string[] {
   return [
     ...(f.name.trim() ? [] : ["Add a name."]),
     ...slugProblems(f.slug),
-    ...(isMonth(f.releaseMonth) ? [] : ["Pick a release month."])
+    ...(f.sideQuest || isMonth(f.releaseMonth) ? [] : ["Pick a release month."])
   ];
 }
 

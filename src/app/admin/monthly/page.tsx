@@ -149,13 +149,16 @@ export default function MonthlyUpdatePage() {
                 <button className="w-full border rounded p-2.5 bg-white text-black font-medium" onClick={() => { setMessage(""); setProduct({ id: null, form: emptyProductForm(products, partner) }); }}>
                   + New month&apos;s product
                 </button>
+                <button className="w-full border border-white/30 rounded p-2.5" onClick={() => { setMessage(""); setProduct({ id: null, form: { ...emptyProductForm(products, partner), releaseMonth: "", collection: "", featured: false, sideQuest: true } }); }}>
+                  + New side quest item
+                </button>
                 {sortProducts(products).map(p => (
                   <button
                     key={p.id}
                     onClick={() => { setMessage(""); setProduct({ id: p.id, form: productFormFromDoc(p) }); }}
                     className={`w-full text-left rounded p-2.5 hover:bg-white/5 ${product?.id === p.id ? "bg-white/10" : ""}`}
                   >
-                    <span className="block text-xs text-neutral-400">{formatMonth(p.releaseMonth) || "No month"}{p.active === false ? " · hidden" : ""}</span>
+                    <span className="block text-xs text-neutral-400">{p.sideQuest ? "Side quest" : formatMonth(p.releaseMonth) || "No month"}{p.active === false ? " · hidden" : ""}</span>
                     <span className="block">{p.name}</span>
                     <span className="block text-xs text-neutral-400">{causeName(p.collection)}</span>
                   </button>
@@ -204,7 +207,7 @@ export default function MonthlyUpdatePage() {
                     <input id="p-slug" className={input} value={product.form.slug} disabled={!!product.id} onChange={e => setP({ slug: e.target.value })} />
                   </div>
                   <div>
-                    <label className={label} htmlFor="p-month">Release month</label>
+                    <label className={label} htmlFor="p-month">Release month{product.form.sideQuest ? " (optional for side quests)" : ""}</label>
                     <input id="p-month" type="month" className={input} value={product.form.releaseMonth} onChange={e => setP({ releaseMonth: e.target.value })} />
                   </div>
                   <div>
@@ -243,6 +246,9 @@ export default function MonthlyUpdatePage() {
                 <div className="flex flex-wrap gap-6">
                   <label className="flex items-center gap-2">
                     <input type="checkbox" checked={product.form.active} onChange={e => setP({ active: e.target.checked })} /> Show on the site
+                  </label>
+                  <label className="flex items-center gap-2">
+                    <input type="checkbox" checked={product.form.sideQuest} onChange={e => setP({ sideQuest: e.target.checked })} /> Side quest item (shown on Side quests, not in the monthly products)
                   </label>
                   <label className="flex items-center gap-2">
                     <input type="checkbox" checked={product.form.featured} onChange={e => setP({ featured: e.target.checked })} /> Featured

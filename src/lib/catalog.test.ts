@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   causePeriod,
   currentCause,
+  catalogueProducts,
+  sideQuestProducts,
   quarterLabel,
   effectivePrice,
   formatMonth,
@@ -82,5 +84,20 @@ describe("quarterLabel", () => {
     expect(quarterLabel("2026-10")).toBe("Q4 2026");
     expect(quarterLabel("2026-01")).toBe("Q1 2026");
     expect(quarterLabel("nope")).toBe("");
+  });
+});
+
+describe("side quests", () => {
+  const list = [
+    { id: "a", name: "a", releaseMonth: "2026-12" },
+    { id: "knife", name: "knife", sideQuest: true, releaseMonth: "2027-01" },
+    { id: "b", name: "b", releaseMonth: "2026-11" }
+  ];
+  it("stay out of the monthly slideshow and catalogue", () => {
+    expect(latestProducts(list, 5).map(p => p.id)).toEqual(["a", "b"]);
+    expect(catalogueProducts(list).map(p => p.id)).toEqual(["a", "b"]);
+  });
+  it("are listed on their own", () => {
+    expect(sideQuestProducts([...list, { id: "off", name: "off", sideQuest: true, active: false }]).map(p => p.id)).toEqual(["knife"]);
   });
 });

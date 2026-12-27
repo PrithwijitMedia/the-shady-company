@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getProducts } from "@/lib/products";
 import { getCollections } from "@/lib/collections";
-import { effectivePrice, formatMonth, groupProductsByMonth, monthName } from "@/lib/catalog";
+import { catalogueProducts, effectivePrice, formatMonth, groupProductsByMonth, monthName } from "@/lib/catalog";
 import Media from "@/components/site/Media";
 import Timeline, { TimelineEntry } from "@/components/site/Timeline";
 
@@ -11,7 +11,7 @@ const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 export default async function ProductsPage() {
   const [products, collections] = await Promise.all([getProducts(), getCollections()]);
-  const groups = groupProductsByMonth((products as any[]).filter(p => p.active !== false));
+  const groups = groupProductsByMonth(catalogueProducts(products as any[]));
   const causeName = (slug?: string) => (collections as any[]).find(c => c.slug === slug && c.startMonth)?.name;
 
   const entries: TimelineEntry[] = groups.map((g, i) => {
