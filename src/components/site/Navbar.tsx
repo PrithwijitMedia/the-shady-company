@@ -70,10 +70,16 @@ export default function Navbar({ initialItems = [], initialSite = null }: { init
         overHero ? "bg-transparent text-white border-b border-transparent" : "wall-glass text-ink border-b border-rule"
       }`}
     >
+      <LogoFilters />
       <div className="h-[88px] px-5 md:px-14 flex items-center gap-3 md:gap-6">
         <Link href="/" className="flex items-center gap-3 shrink-0" aria-label={site?.companyName || "The Shady Company"}>
           {site?.logoUrl ? (
-            <img src={driveToImageUrl(site.logoUrl)} alt="" className={`h-11 w-11 md:h-14 md:w-14 object-contain transition-[filter] duration-300 ${overHero ? "" : "invert"}`} />
+            <img
+              src={driveToImageUrl(site.logoUrl)}
+              alt=""
+              className="h-12 md:h-16 w-auto object-contain"
+              style={{ filter: `url(#${overHero ? "logo-light" : "logo-dark"})` }}
+            />
           ) : (
             <span className="display-font text-2xl tracking-[0.16em] uppercase">The Shady Co.</span>
           )}
@@ -162,5 +168,29 @@ function NavLink({ item, className, extra }: { item: NavItem; className: string;
     <Link href={item.href} className={className}>
       {content}
     </Link>
+  );
+}
+
+/**
+ * Logo colour filters. The logo may be dark lettering on a black box (a JPEG): brightness becomes
+ * opacity, so the box disappears, and the lettering is redrawn in one colour, white over the
+ * slideshow and ink on the wall. Already-transparent logos keep their transparency.
+ */
+function LogoFilters() {
+  const filter = (id: string, [r, g, b]: number[]) => (
+    <filter id={id} colorInterpolationFilters="sRGB">
+      <feColorMatrix
+        type="matrix"
+        values={`0 0 0 0 ${r}  0 0 0 0 ${g}  0 0 0 0 ${b}  2.2 2.2 2.2 0 -0.12`}
+        result="shape"
+      />
+      <feComposite in="shape" in2="SourceAlpha" operator="in" />
+    </filter>
+  );
+  return (
+    <svg aria-hidden="true" width="0" height="0" className="absolute">
+      {filter("logo-light", [1, 1, 1])}
+      {filter("logo-dark", [0.118, 0.106, 0.086])}
+    </svg>
   );
 }
