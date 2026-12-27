@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Phones held upright */
+@custom-variant portrait-phone (@media (max-width: 767px) and (orientation: portrait));
+
 :root {
   /* grey-green plaster wall (see public/textures) */
   --paper: #C6CCBB;
