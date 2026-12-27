@@ -125,7 +125,7 @@ export default async function ProjectPage({
               text-6xl
               md:text-8xl
 
-              font-light
+              font-medium
 
               mt-4
               "

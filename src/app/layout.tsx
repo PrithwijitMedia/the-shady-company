@@ -11,10 +11,10 @@ const inter = Inter({
   subsets: ["latin"]
 });
 
-// Headings: Jost, a light geometric sans
+// Headings: Jost, a geometric sans, at medium weight
 const display = Jost({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["400", "500", "600"],
   variable: "--font-display-sans"
 });
 

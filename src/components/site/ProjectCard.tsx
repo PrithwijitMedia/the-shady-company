@@ -76,7 +76,7 @@ export default function ProjectCard({
             text-3xl
             md:text-4xl
 
-            font-light
+            font-medium
             "
           >
             {project.title}

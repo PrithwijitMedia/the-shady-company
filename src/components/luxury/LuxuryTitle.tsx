@@ -10,7 +10,7 @@ export default function LuxuryTitle({
       sm:text-5xl
       md:text-6xl
       lg:text-7xl
-      font-light
+      font-medium
       tracking-[-0.04em]
       leading-[0.95]
       "
